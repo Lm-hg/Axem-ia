@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le lundi d'après — une création pour AXEM IA</title>
+<meta name="description" content="Le lundi de Marc, dirigeant de PME, avec et sans IA. Écris ton lundi, la page écrit celui d'après.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<style>
+:root{
+  --bleu:#2349FF; --creme:#FAF6EA; --encre:#0B0D12;
+  --bleu-pale:#E4E9FF; --gris:#5B5F6B; --ligne:rgba(11,13,18,.14); --ok:#1B7F4B;
+  --serif:'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter Variable','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--bleu)}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* en-tête */
+header.top{position:sticky;top:0;z-index:20;background:rgba(250,246,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.mark{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--encre)}
+.mark sup{font-family:var(--sans);font-size:10px;font-weight:700;color:var(--bleu);margin-left:2px}
+header.top span.tag{font-size:13px;color:var(--gris)}
+
+/* hero */
+.hero{padding:9vh 0 7vh;min-height:78vh;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(52px,11vw,148px);line-height:.95;letter-spacing:-.035em;margin:0 0 28px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--bleu)}
+.hero p.lead{font-size:clamp(19px,2.4vw,26px);max-width:620px;margin:0 0 30px}
+.hero .count{font-family:var(--serif);font-weight:800;color:var(--bleu)}
+.cue{display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--gris);text-decoration:none}
+.cue i{display:inline-block;width:1px;height:34px;background:var(--gris);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* scènes */
+.scene{padding:9vh 0;border-top:1px solid var(--ligne)}
+.scene .grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){
+  .scene .grid{grid-template-columns:1fr 1fr;gap:72px}
+  .scene.flip .grid>.txt{order:2}
+}
+.hour{font-family:var(--serif);font-weight:800;font-size:clamp(46px,7vw,84px);line-height:1;color:var(--bleu);letter-spacing:-.03em;margin:0 0 14px}
+.scene h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px}
+.scene p{margin:0 0 14px;max-width:46ch}
+.rule{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:99px;background:var(--bleu-pale);color:var(--bleu);font-weight:600;font-size:14px}
+
+.card{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:22px;box-shadow:0 18px 40px -26px rgba(11,13,18,.45)}
+.card h3{margin:0 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:600}
+.mail{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;font-size:15px}
+.mail b{font-weight:600}
+.mail.gris{color:#9AA0AE}
+.mail.gris .bar{height:8px;border-radius:4px;background:#E6E7EB;flex:1}
+.mail.key{background:var(--bleu-pale)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bleu);flex:none}
+.mail.gris .dot{background:#C9CCD6}
+.draft{margin-top:14px;border:1.5px dashed var(--bleu);border-radius:12px;padding:14px 16px;font-size:15px;background:#F6F8FF}
+.draft small{display:block;color:var(--bleu);font-weight:600;margin-bottom:6px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:11px 20px;cursor:pointer;background:var(--bleu);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#1838D6}
+.btn.alt{background:transparent;color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}
+.btn.alt:hover{background:var(--bleu-pale)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn.done{background:var(--ok);cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.status{font-size:14px;color:var(--gris)}
+
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--ligne);font-size:15px}
+.flow li:last-child{border:0}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--bleu);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sheet{margin-top:14px;border:1px solid var(--ligne);border-radius:10px;overflow:hidden;font-size:14px}
+.sheet div{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:9px 12px;gap:8px}
+.sheet div:first-child{background:#F1F2F5;font-weight:600;color:var(--gris)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#FFF1CC;color:#7A5600}
+.pill.ok{background:#DDF3E7;color:var(--ok)}
+
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+.acts li:last-child{border:0}
+.acts input{margin-top:5px;width:18px;height:18px;accent-color:var(--bleu)}
+.acts span.who{display:block;font-size:13px;color:var(--gris)}
+
+/* final */
+.final{padding:11vh 0 9vh;background:var(--encre);color:var(--creme)}
+.final h2{font-family:var(--serif);font-weight:800;font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.03em;margin:0 0 18px}
+.final h2 em{font-style:italic;font-weight:400;color:#8FA5FF}
+.final p.lead{max-width:60ch;font-size:19px;color:#E8E4D6}
+.box{margin-top:30px;background:var(--creme);color:var(--encre);border-radius:20px;padding:24px}
+.box label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:130px;font:inherit;padding:14px 16px;border:1.5px solid var(--ligne);border-radius:12px;resize:vertical;background:#fff;color:var(--encre)}
+textarea:focus{outline:3px solid var(--bleu);border-color:var(--bleu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{font:inherit;font-size:14px;border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--encre)}
+.chip:hover{border-color:var(--bleu);color:var(--bleu)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gris);margin-top:8px;flex-wrap:wrap}
+.result{margin-top:22px;display:none}
+.result.on{display:block}
+.cols{display:grid;gap:14px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.col{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 18px}
+.col h4{margin:0 0 8px;font-family:var(--serif);font-size:20px}
+.col ul{margin:0;padding-left:18px}
+.col li{margin:4px 0}
+.col.wide{grid-column:1/-1;background:var(--bleu-pale);border-color:transparent}
+.note{font-size:13px;color:var(--gris);margin-top:12px}
+.err{color:#A3261D;font-weight:600;margin-top:10px}
+.spin{display:none;margin-top:12px;font-weight:600;color:var(--bleu)}
+.spin.on{display:block}
+
+footer{padding:26px 0 40px;font-size:13px;color:#9AA0AE;background:var(--encre);border-top:1px solid rgba(255,255,255,.12)}
+footer a{color:#B7C4FF}
+
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .cue i{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#haut" aria-label="Retour en haut">axem<sup>IA</sup></a>
+    <span class="tag">Carte blanche · Le lundi d'après</span>
+  </div>
+</header>
+
+<main id="haut">
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Lundi,<br><em>7 h 42.</em></h1>
+    <p class="lead">Marc dirige une PME de distribution de 25 personnes. Son lundi commence par <span class="count" id="n63" aria-label="63">0</span> mails non lus.</p>
+    <a class="cue" href="#s1"><i></i>Suis sa journée</a>
+  </div>
+</section>
+
+<section class="scene reveal" id="s1">
+  <div class="wrap grid">
+    <div class="txt">
+      <p class="hour">7 h 42</p>
+      <h2>Sur 63 mails, 4 comptent vraiment.</h2>
+      <p>Marc les trouve après 25 minutes, entre deux publicités et trois « pour info ». Aujourd'hui, la boîte est triée avant qu'il arrive, et un brouillon l'attend pour chaque mail important.</p>
+      <span class="rule">Rien ne part sans Marc.</span>
+    </div>
+    <div class="card" aria-label="Exemple de boîte mail triée">
+      <h3>Boîte de réception · triée</h3>
+      <div class="mail key"><span class="dot"></span><b>Client Dubois</b> · Retard de livraison</div>
+      <div class="mail key"><span class="dot"></span><b>Banque</b> · Document manquant</div>
+      <div class="mail key"><span class="dot"></span><b>Fournisseur</b> · Hausse de tarif</div>
+      <div class="mail key"><span class="dot"></span><b>Garnier</b> · Devis urgent</div>
+      <div class="mail gris"><span class="dot"></span><span class="bar"></span></div>
+      <div class="mail gris"><span class="dot"></span><span class="bar" style="max-width:70%"></span></div>
+      <div class="draft"><small>Brouillon prêt · réponse à M. Dubois</small>« Bonjour M. Dubois, nous sommes désolés pour ce retard. Votre commande part demain matin, nous vous envoyons le suivi dès l'expédition. »</div>
+      <div class="row">
+        <button class="btn" data-validate data-after="Envoyé après validation de Marc ✓">Valider et envoyer</button>
+        <span class="status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene flip reveal" id="s2">
+  <div class="wrap grid">
+    <div class="txt">
+      <p class="hour">10 h 05</p>
+      <h2>Une demande de devis arrive.</h2>
+      <p>Avant, quelqu'un la recopiait dans un tableau, cherchait les prix, rédigeait la réponse. Maintenant, le brouillon est prêt et le suivi est à jour. Marc relit le prix, et c'est tout.</p>
+      <span class="rule">Marc valide avant tout envoi.</span>
+    </div>
+    <div class="card" aria-label="Exemple de traitement d'une demande de devis">
+      <h3>De la demande au suivi</h3>
+      <ol class="flow">
+        <li>Mail reçu : « Pouvons-nous avoir un devis pour 200 cartons avant jeudi ? »</li>
+        <li>Un brouillon de réponse est préparé avec les tarifs habituels.</li>
+        <li>Une ligne s'ajoute au tableau de suivi.</li>
+        <li>Marc relit, ajuste si besoin, et valide.</li>
+      </ol>
+      <div class="sheet" aria-label="Tableau de suivi des devis">
+        <div><span>Client</span><span>Demande</span><span>Statut</span></div>
+        <div><span>Garnier</span><span>200 cartons</span><span id="devisStatus"><span class="pill">À valider</span></span></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="devisBtn">Valider le devis</button>
+        <span class="status" id="devisMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene reveal" id="s3">
+  <div class="wrap grid">
+    <div class="txt">
+      <p class="hour">14 h 30</p>
+      <h2>La réunion est finie. Le compte rendu aussi.</h2>
+      <p>Trois décisions, trois responsables, trois dates. Personne n'a passé la soirée à écrire. Et vendredi, si une action n'est pas faite, une relance est préparée pour Marc.</p>
+      <span class="rule">Les décisions restent humaines.</span>
+    </div>
+    <div class="card" aria-label="Exemple de compte rendu de réunion">
+      <h3>Compte rendu · réunion commerciale</h3>
+      <ul class="acts">
+        <li><input type="checkbox" id="a1" checked><label for="a1">Rappeler le client Dubois<span class="who">Sofia · mardi</span></label></li>
+        <li><input type="checkbox" id="a2"><label for="a2">Comparer deux offres de transport<span class="who">Karim · jeudi</span></label></li>
+        <li><input type="checkbox" id="a3"><label for="a3">Mettre à jour la liste de prix<span class="who">Marc · vendredi</span></label></li>
+      </ul>
+      <div class="draft"><small>Relance préparée pour vendredi</small>« Bonjour Karim, où en est la comparaison des offres de transport ? Peux-tu me l'envoyer avant midi ? »</div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="wrap">
+    <h2>Et ton lundi,<br>il ressemble à <em>quoi ?</em></h2>
+    <p class="lead">Décris en quelques lignes ce que tu refais chaque semaine à la main. La page écrit ton lundi d'après : ce qu'on branche, ce qui reste à toi, et ce qu'on apprend à ton équipe.</p>
+
+    <div class="box">
+      <label for="lundi">Mon lundi, aujourd'hui</label>
+      <textarea id="lundi" maxlength="600" placeholder="Ex. : chaque lundi, je passe deux heures à relancer les devis restés sans réponse et à recopier les commandes dans un tableau."></textarea>
+      <div class="chips" aria-label="Exemples à essayer">
+        <button class="chip" type="button">Relances de devis</button>
+        <button class="chip" type="button">Boîte mail saturée</button>
+        <button class="chip" type="button">Comptes rendus</button>
+      </div>
+      <div class="meta"><span>Ne saisis aucun nom ni donnée personnelle.</span><span id="cnt">0 / 600</span></div>
+      <div class="row">
+        <button class="btn" id="go" disabled>Écrire mon lundi d'après</button>
+        <span class="status" id="hint">25 caractères minimum.</span>
+      </div>
+      <div class="spin" id="spin" role="status">Je prépare ton lundi…</div>
+      <div class="err" id="err" role="alert" hidden></div>
+
+      <div class="result" id="res" aria-live="polite">
+        <div class="cols" id="cols"></div>
+        <p class="note" id="mode"></p>
+        <div class="row">
+          <a class="btn" id="mailto" href="#">Envoyer ce scénario à AXEM · premier échange offert</a>
+          <button class="btn alt" id="copy" type="button">Copier le texte</button>
+        </div>
+        <p class="note">Ce scénario est une première piste, à valider avec toi lors d'un échange. Cette page ne conserve pas ton texte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Une création de Modestin Hounga pour l'épreuve « Carte blanche » d'AXEM IA. Page non officielle : les personnages et les données sont inventés. <a href="mailto:contact@axem-ia.fr?subject=%C3%89preuve%20Chef%20de%20projet%20IA">contact@axem-ia.fr</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // URL du petit serveur qui appelle le modèle (voir worker.js). Vide = mode démonstration.
+  var API_URL = "https://lundi-axem.modestinhounga78.workers.dev/";
+
+  var $ = function(s){return document.querySelector(s)};
+
+  /* apparition au scroll */
+  var rev = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+    rev.forEach(function(r){io.observe(r)});
+  } else { rev.forEach(function(r){r.classList.add('in')}); }
+
+  /* compteur 63 */
+  var n = $('#n63'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ n.textContent = '63'; }
+  else {
+    var t0 = null;
+    (function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/1400, 1);
+      n.textContent = Math.round(63 * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  /* boutons de validation */
+  document.querySelectorAll('[data-validate]').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.classList.add('done'); b.disabled = true;
+      b.textContent = 'Validé';
+      var s = b.parentNode.querySelector('.status'); if(s) s.textContent = b.getAttribute('data-after');
+    });
+  });
+  $('#devisBtn').addEventListener('click', function(){
+    var b = this; b.classList.add('done'); b.disabled = true; b.textContent = 'Validé';
+    $('#devisStatus').innerHTML = '<span class="pill ok">Envoyé</span>';
+    $('#devisMsg').textContent = 'Envoyé après relecture de Marc ✓';
+  });
+
+  /* saisie */
+  var ta = $('#lundi'), go = $('#go'), cnt = $('#cnt'), hint = $('#hint');
+  function upd(){
+    var l = ta.value.trim().length;
+    cnt.textContent = ta.value.length + ' / 600';
+    go.disabled = l < 25;
+    hint.textContent = l < 25 ? '25 caractères minimum.' : '';
+  }
+  ta.addEventListener('input', upd);
+  var EX = {
+    'Relances de devis':"Chaque lundi, je passe deux heures à relancer les devis restés sans réponse et à recopier les commandes dans un tableau.",
+    'Boîte mail saturée':"Ma boîte mail déborde : je passe une heure chaque matin à trier, et je rate parfois les mails importants des clients.",
+    'Comptes rendus':"Après chaque réunion, personne ne rédige le compte rendu et les actions se perdent, donc je dois tout relancer moi-même."
+  };
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click', function(){ ta.value = EX[c.textContent]; upd(); ta.focus(); });
+  });
+
+  /* scénario de secours, sans modèle */
+  var RULES = [
+    {k:/devis|offre de prix|proposition commerciale|tarif/i,
+     a:"Préparer un brouillon de réponse à chaque demande de devis et mettre le suivi à jour",
+     h:"Relire le prix et valider chaque devis avant l'envoi",
+     t:"Écrire de bonnes consignes pour qu'un assistant IA prépare des devis fiables"},
+    {k:/relanc|impay|facture|retard de paiement/i,
+     a:"Préparer chaque semaine les brouillons de relance pour les dossiers sans réponse",
+     h:"Décider qui relancer, et adapter le ton pour les clients sensibles",
+     t:"Utiliser l'IA pour rédiger des relances sur mesure sans perdre le ton de l'entreprise"},
+    {k:/mail|boîte|boite|courriel|message/i,
+     a:"Trier la boîte mail chaque matin et proposer un brouillon pour les messages importants",
+     h:"Valider les réponses sensibles et les décisions",
+     t:"Donner des consignes claires pour trier, résumer et répondre"},
+    {k:/réunion|reunion|compte rendu|compte-rendu|cr\b|point d'équipe/i,
+     a:"Transformer chaque réunion en compte rendu avec actions, responsables et dates",
+     h:"Valider les décisions et trancher les désaccords",
+     t:"Préparer ses réunions et en tirer des actions avec l'IA"},
+    {k:/tableau|excel|saisie|sheet|recopi|commande|stock/i,
+     a:"Contrôler les tableaux et signaler les erreurs de saisie avant qu'elles se propagent",
+     h:"Corriger les cas inhabituels et décider des exceptions",
+     t:"Repérer les erreurs avec l'IA, et savoir quand ne pas lui faire confiance"},
+    {k:/planning|agenda|rendez-vous|rdv|créneau|creneau/i,
+     a:"Proposer des créneaux et préparer les invitations",
+     h:"Choisir les rendez-vous qui comptent",
+     t:"Organiser son agenda avec un assistant IA"}
+  ];
+  function demo(text){
+    var a=[],h=[],t=[];
+    RULES.forEach(function(r){ if(r.k.test(text) && a.length<3){a.push(r.a);h.push(r.h);t.push(r.t);} });
+    if(!a.length){
+      a=["Repérer la tâche répétitive qui revient le plus souvent et en préparer un premier brouillon automatique"];
+      h=["Décider de ce qui s'envoie, et gérer les cas particuliers"];
+      t=["Apprendre à décrire une tâche à un assistant IA, sur vos vrais dossiers"];
+    }
+    return {automate:a, human:h, train:t,
+      start:"Choisir une seule tâche, la faire une semaine avec un assistant IA en validant chaque résultat, puis décider ensemble de ce qui mérite d'être automatisé.",
+      mode:'demo'};
+  }
+
+  /* appel du modèle via le petit serveur */
+  function live(text){
+    var ctl = new AbortController(), to = setTimeout(function(){ctl.abort()}, 15000);
+    return fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:text}), signal:ctl.signal})
+      .then(function(r){ clearTimeout(to); if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){
+        function arr(x){ return Array.isArray(x) ? x.filter(function(s){return typeof s==='string' && s.trim()}).slice(0,4).map(function(s){return s.slice(0,240)}) : []; }
+        var o = {automate:arr(j.automate), human:arr(j.human), train:arr(j.train),
+                 start:(typeof j.start==='string'?j.start:'').slice(0,400), mode:'live'};
+        if(!o.automate.length || !o.human.length || !o.train.length || !o.start) throw new Error('format');
+        return o;
+      });
+  }
+
+  /* affichage (sans innerHTML, pour ne pas exécuter du texte venu du modèle) */
+  function col(title, items, wide){
+    var d = document.createElement('div'); d.className = 'col' + (wide ? ' wide' : '');
+    var h = document.createElement('h4'); h.textContent = title; d.appendChild(h);
+    if(Array.isArray(items)){
+      var u = document.createElement('ul');
+      items.forEach(function(s){ var l=document.createElement('li'); l.textContent=s; u.appendChild(l); });
+      d.appendChild(u);
+    } else { var p=document.createElement('p'); p.style.margin=0; p.textContent=items; d.appendChild(p); }
+    return d;
+  }
+  var current = '';
+  function show(text, o){
+    var c = $('#cols'); c.textContent = '';
+    c.appendChild(col("Ce qu'on branche pour toi", o.automate));
+    c.appendChild(col("Ce qui reste à toi", o.human));
+    c.appendChild(col("Ce qu'on apprend à ton équipe", o.train));
+    c.appendChild(col("Par où commencer", o.start, true));
+    $('#mode').textContent = o.mode === 'live'
+      ? "Scénario écrit par un modèle d'IA à partir de ta description."
+      : "Version de démonstration : scénario préparé à partir de mots-clés, sans appel à un modèle d'IA.";
+    current = "MON LUNDI, AUJOURD'HUI\n" + text +
+      "\n\nMON LUNDI D'APRÈS\n- Ce qu'on branche : " + o.automate.join(' ; ') +
+      "\n- Ce qui reste à moi : " + o.human.join(' ; ') +
+      "\n- Ce qu'on apprend à l'équipe : " + o.train.join(' ; ') +
+      "\n- Par où commencer : " + o.start;
+    var body = "Bonjour,\n\nJe viens de décrire mon lundi sur la page « Le lundi d'après » et j'aimerais en parler lors d'un premier échange.\n\n" + current + "\n\nBien cordialement,";
+    $('#mailto').href = 'mailto:contact@axem-ia.fr?subject=' + encodeURIComponent("Mon lundi d'après") + '&body=' + encodeURIComponent(body);
+    $('#res').classList.add('on');
+    $('#res').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'nearest'});
+  }
+
+  go.addEventListener('click', function(){
+    var text = ta.value.trim().replace(/\s+/g,' ');
+    if(text.length < 25) return;
+    $('#err').hidden = true; $('#res').classList.remove('on');
+    go.disabled = true; $('#spin').classList.add('on');
+    var p = API_URL ? live(text).catch(function(){ return demo(text); }) : Promise.resolve(demo(text));
+    p.then(function(o){ show(text, o); })
+     .catch(function(){ var e=$('#err'); e.textContent="Un problème est survenu. Réessaie dans un instant."; e.hidden=false; })
+     .then(function(){ $('#spin').classList.remove('on'); upd(); });
+  });
+
+  $('#copy').addEventListener('click', function(){
+    var b = this;
+    function ok(){ b.textContent = 'Copié ✓'; setTimeout(function(){b.textContent='Copier le texte'}, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(current).then(ok, function(){}); }
+  });
+})();
+</script>
+</body>
+</html>
